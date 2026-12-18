@@ -46,6 +46,7 @@
     editing = d;
     ["italian", "price", "color", "sort"].forEach((k) => ($("f_" + k).value = d[k] ?? ""));
     J.forEach((k) => L.forEach(([l]) => ($(`f_${k}_${l}`).value = d[k]?.[l] || "")));
+    document.querySelectorAll("input.alg").forEach((c) => (c.checked = (d.allergens || []).includes(c.value)));
     $("f_vegetarian").checked = !!d.vegetarian; $("f_available").checked = !!d.available;
     $("dlgMsg").textContent = ""; $("dlg").showModal();
   }
@@ -53,7 +54,7 @@
   $("dishForm").onsubmit = async (e) => {
     e.preventDefault();
     const rec = { italian: $("f_italian").value.trim(), price: Math.round(+$("f_price").value || 0), color: $("f_color").value.trim(), sort: Math.round(+$("f_sort").value || 0),
-      vegetarian: $("f_vegetarian").checked, available: $("f_available").checked, updated_at: new Date().toISOString() };
+      vegetarian: $("f_vegetarian").checked, allergens: [...document.querySelectorAll("input.alg:checked")].map((c) => c.value), available: $("f_available").checked, updated_at: new Date().toISOString() };
     J.forEach((k) => { rec[k] = {}; L.forEach(([l]) => { const v = $(`f_${k}_${l}`).value.trim(); if (v) rec[k][l] = v; }); });
     const { error } = await db().from("dishes").update(rec).eq("slug", editing.slug);
     if (error) { $("dlgMsg").textContent = error.message; return; }

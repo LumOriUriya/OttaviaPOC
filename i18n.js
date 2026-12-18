@@ -3,6 +3,7 @@
 (function () {
   const T = {
     en: {
+      allergensBtn: "Ingredients & allergens", ingredientsH: "Ingredients", allergensH: "Allergens", close: "Close", al_gluten: "Gluten (wheat)", al_egg: "Egg", al_milk: "Milk", al_nuts: "Tree nuts", al_none: "None of the main allergens", allergyNote: "Tell us about any allergy in the booking note and the kitchen will guide you.",
       title: "Ottavia, fresh pasta trattoria in Tel Aviv",
       desc: "Six fresh pastas, rolled by hand every morning. A small trattoria in Tel Aviv.",
       skip: "Skip to content", lang: "Language", navLabel: "Main", menu: "Menu", kitchen: "Kitchen", room: "Room",
@@ -32,6 +33,7 @@
       a11y: "Accessibility statement", privacy: "Privacy", back: "Back to Ottavia",
     },
     he: {
+      allergensBtn: "רכיבים ואלרגנים", ingredientsH: "רכיבים", allergensH: "אלרגנים", close: "סגירה", al_gluten: "גלוטן (חיטה)", al_egg: "ביצים", al_milk: "חלב", al_nuts: "אגוזים", al_none: "בלי האלרגנים העיקריים", allergyNote: "ספרו לנו על אלרגיה בהערה להזמנה, והמטבח ידריך אתכם.",
       title: "אוטביה, טרטוריה של פסטה טרייה בתל אביב",
       desc: "שש פסטות טריות, מגולגלות ביד כל בוקר. טרטוריה קטנה בתל אביב.",
       skip: "דילוג לתוכן", lang: "שפה", navLabel: "ראשי", menu: "תפריט", kitchen: "המטבח", room: "המקום",
@@ -61,6 +63,7 @@
       a11y: "הצהרת נגישות", privacy: "פרטיות", back: "חזרה לאוטביה",
     },
     ru: {
+      allergensBtn: "Состав и аллергены", ingredientsH: "Состав", allergensH: "Аллергены", close: "Закрыть", al_gluten: "Глютен (пшеница)", al_egg: "Яйца", al_milk: "Молоко", al_nuts: "Орехи", al_none: "Без основных аллергенов", allergyNote: "Напишите об аллергии в комментарии к брони, и кухня подскажет, что выбрать.",
       title: "Ottavia, траттория свежей пасты в Тель-Авиве",
       desc: "Шесть видов свежей пасты, раскатанной вручную каждое утро. Маленькая траттория в Тель-Авиве.",
       skip: "Перейти к содержанию", lang: "Язык", navLabel: "Главное", menu: "Меню", kitchen: "Кухня", room: "Зал",
@@ -90,6 +93,7 @@
       a11y: "Заявление о доступности", privacy: "Конфиденциальность", back: "Вернуться в Ottavia",
     },
     ar: {
+      allergensBtn: "المكونات ومسببات الحساسية", ingredientsH: "المكونات", allergensH: "مسببات الحساسية", close: "إغلاق", al_gluten: "غلوتين (قمح)", al_egg: "بيض", al_milk: "حليب", al_nuts: "مكسرات", al_none: "خالٍ من مسببات الحساسية الرئيسية", allergyNote: "أخبرنا عن أي حساسية في ملاحظة الحجز وسيرشدك المطبخ.",
       title: "أوتافيا، تراتوريا المعكرونة الطازجة في تل أبيب",
       desc: "ستة أطباق معكرونة طازجة تُفرد باليد كل صباح. تراتوريا صغيرة في تل أبيب.",
       skip: "انتقل إلى المحتوى", lang: "اللغة", navLabel: "الرئيسية", menu: "القائمة", kitchen: "المطبخ", room: "المكان",

@@ -20,11 +20,11 @@
       h.className = "js";
     })();
   </script>
-  <script src="i18n.js?v=20261218b"></script>
+  <script src="i18n.js?v=20261218c"></script>
   <link rel="preload" as="image" href="img/r1.webp" imagesrcset="img/r1-1600.webp 1600w, img/r1.webp 2880w" imagesizes="(max-width: 760px) 240vw, 100vw" fetchpriority="high" />
   <link rel="preload" as="font" type="font/woff2" href="fonts/Fraunces-900-latin.woff2" crossorigin />
-  <link rel="stylesheet" href="fonts/fonts.css?v=20261218b" />
-  <link rel="stylesheet" href="styles.css?v=20261218b" />
+  <link rel="stylesheet" href="fonts/fonts.css?v=20261218c" />
+  <link rel="stylesheet" href="styles.css?v=20261218c" />
 </head>
 <body>
   <a class="skip" href="#main" data-t="skip">Skip to content</a>
@@ -74,7 +74,7 @@
         <div class="panel" id="panel">
           <h2 class="p-name" id="pName"></h2>
           <p class="p-line" id="pLine"></p>
-          <p class="p-meta"><bdi class="p-price" id="pPrice"></bdi><a class="p-link" href="#book" data-t="book">Book a table</a></p>
+          <p class="p-meta"><bdi class="p-price" id="pPrice"></bdi><a class="p-link" href="#book" data-t="book">Book a table</a><button type="button" class="ing-btn" id="pIng" data-t="allergensBtn">Ingredients &amp; allergens</button></p>
         </div>
         <p class="counter" id="counter"><span class="sr" id="counterSr"></span><span aria-hidden="true" dir="ltr" id="counterTxt">1/6</span></p>
         <div class="loader" id="loader" aria-hidden="true"><span class="ld-num" id="ldNum">0</span><span class="ld-bar"><span id="ldBar"></span></span></div>
@@ -147,6 +147,23 @@
     </section>
   </main>
 
+  <dialog class="dish-dlg" id="dishDlg" aria-modal="true" aria-labelledby="dlgName">
+    <div class="dlg-media"><img id="dlgImg" alt="" width="3840" height="2160" decoding="async" /></div>
+    <div class="dlg-body">
+      <h2 id="dlgName"></h2>
+      <p class="it"><span lang="it" dir="ltr" id="dlgIt"></span></p>
+      <h3 data-t="ingredientsH">Ingredients</h3>
+      <p id="dlgIng"></p>
+      <h3 data-t="allergensH">Allergens</h3>
+      <ul class="alg" id="dlgAlg"></ul>
+      <p class="dlg-meta"><bdi id="dlgPrice"></bdi><span class="veg" id="dlgVeg"></span></p>
+      <p class="dlg-note" data-t="allergyNote"></p>
+    </div>
+    <button class="dlg-x" id="dlgClose" type="button" data-ta="aria-label:close">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.8" fill="none"/></svg>
+    </button>
+  </dialog>
+
   <footer class="foot">
     <div class="foot-in">
       <p class="wm foot-wm"><span lang="it" dir="ltr">Ottavia</span></p>
@@ -174,7 +191,7 @@
     </div>
   </footer>
 
-  <script src="data.js?v=20261218b"></script>
-  <script src="app.js?v=20261218b"></script>
+  <script src="data.js?v=20261218c"></script>
+  <script src="app.js?v=20261218c"></script>
 </body>
 </html>

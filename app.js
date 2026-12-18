@@ -25,7 +25,7 @@
     document.title = I.t("title");
     document.querySelector('meta[name="description"]').setAttribute("content", I.t("desc"));
     $("consentTxt").innerHTML = esc(I.t("fConsent")).replace("{privacy}", `<a href="privacy.html">${esc(I.t("privacyLink"))}</a>`);
-    renderMenu(); renderHolds(); fillSelects(); panelFor(curIdx, true); syncMotionBtn(); fitWords();
+    renderMenu(); renderHolds(); fillSelects(); panelFor(curIdx, true); syncMotionBtn(); if (vw) layout();
   }
   document.addEventListener("langchange", applyLang);
 
@@ -62,7 +62,7 @@
   const intro = $("intro"), hint = $("hint"), panel = $("panel"), counter = $("counter");
   const giant = $("giant");
   const U = 7.6;                        // scroll units: holds 0..6 at rest, then the exit
-  let vw = 0, vh = 0, phone = false, D1 = 0, S1 = 0, gm = 0, gBase = 0, Ds = 0;
+  let vw = 0, vh = 0, phone = false, D1 = 0, S1 = 0, gm = 0, gBase = 0, Ds = 0, yShift = 0;
   let pTarget = 0, p = 0, dirty = true, idle = 0, lastT = 0, curIdx = -1;
   const ANG = ["pomodoro", "pesto", "cacio", "beet", "pumpkin", "carbonara"].map((k) => B.angle[k]);
   // unwrapped rotation per hold: hold 1 = -332.3 (+360) = 27.7, then always counter-clockwise
@@ -105,8 +105,12 @@
     board.style.transformOrigin = `${B.cx * S1}px ${B.cy * S1}px`;
     Ds = 2 * B.clip * S1;
     shadow.style.width = shadow.style.height = Ds + "px";
+    // desktop: the dish panel sits on solid colour beside the board's arc, never over a bowl.
+    // If the arc leaves too little room (short screens), the board moves down a little.
+    yShift = 0;
+    if (!phone) layoutPanelDesktop();
     // giant word baseline: just under the board's top edge at the holds
-    const yC = phone ? 1.12 * vh : 1.21 * vh;
+    const yC = (phone ? 1.12 * vh : 1.21 * vh) + yShift;
     const boardTop = yC - D1 / 2;
     const base = boardTop + (phone ? 0.012 : 0.08) * vh;
     gBase = base;
@@ -153,7 +157,7 @@
     // scale and centre
     const D0 = phone ? 0.82 * vw : Math.min(0.78 * vh, 0.62 * vw);
     const y0 = phone ? 0.56 * vh : 0.52 * vh;
-    const y1 = phone ? 1.12 * vh : 1.21 * vh;
+    const y1 = (phone ? 1.12 * vh : 1.21 * vh) + yShift;
     const ex = ss((u - 6.9) / 0.7);                  // exit
     const s = (D0 + (D1 - D0) * e01) / D1;
     const X = vw / 2;
@@ -206,22 +210,83 @@
     }
   }
 
+  function fillPanel(d) {
+    $("pName").textContent = d.name[I.lang] || d.name.en;
+    $("pLine").textContent = d.line[I.lang] || d.line.en;
+    $("pPrice").textContent = I.price(d.price);
+    $("pIng").dataset.slug = d.slug;
+  }
   function panelFor(idx, force) {
     if (idx === curIdx && !force) return;
     curIdx = idx;
     if (idx < 1) return;
-    const d = dishes[idx - 1];
-    $("pName").textContent = d.name[I.lang] || d.name.en;
-    $("pLine").textContent = d.line[I.lang] || d.line.en;
-    $("pPrice").textContent = I.price(d.price);
+    fillPanel(dishes[idx - 1]);
     $("counterTxt").textContent = `${idx}/6`;
     $("counterSr").textContent = I.t("counter", { i: idx });
     if (phone) layoutPanelPhone();
   }
+  // tallest panel over all six dishes, so the layout never jumps between holds
+  function maxPanelH() {
+    let h = 0;
+    dishes.forEach((d) => { fillPanel(d); h = Math.max(h, panel.offsetHeight); });
+    if (curIdx >= 1) fillPanel(dishes[curIdx - 1]);
+    return h;
+  }
+  function layoutPanelDesktop() {
+    const pad = Math.min(56, Math.max(20, 0.04 * vw));
+    const w = Math.round(Math.min(400, Math.max(300, 0.29 * vw)));
+    panel.style.width = w + "px";
+    const h = maxPanelH();
+    const Rv = B.clip * S1, m = 32, top0 = hdr.offsetHeight + 16;
+    const dx = vw / 2 - (pad + w);          // the board is centred, so this holds in RTL too
+    const lim = (yc) => (dx >= Rv + m ? vh - 24 : yc - Math.sqrt((Rv + m) ** 2 - dx * dx));
+    let yC = 1.21 * vh, y2 = lim(yC);
+    if (y2 - h < top0) { yShift = Math.min(0.14 * vh, top0 - (y2 - h)); yC += yShift; y2 = lim(yC); }
+    const top = Math.max(top0, Math.min(y2 - h, 0.30 * vh));
+    panel.style.setProperty("--pt", top + "px");
+    counter.style.setProperty("--pt", top + "px");
+  }
   function layoutPanelPhone() {
-    const pt = Math.max(vh * 0.14 + 30, gBase - gm - panel.offsetHeight - 18);
+    const h = panel.offsetHeight;
+    const boardTop = 1.12 * vh - B.clip * S1;   // visible wood edge at the holds
+    let pt = Math.max(vh * 0.14 + 30, gBase - gm - h - 18);
+    pt = Math.min(pt, boardTop - h - 12);       // never over the board, only on solid colour
     panel.style.setProperty("--pt", pt + "px");
   }
+
+  // ---------- dish dialog: ingredients and allergens ----------
+  const dlg = $("dishDlg");
+  let opener = null;
+  function openDish(slug, from) {
+    const d = dishes.find((x) => x.slug === slug); if (!d) return;
+    opener = from || document.activeElement;
+    const img = $("dlgImg");
+    img.srcset = `img/${d.img}-h.webp 1920w, img/${d.img}.webp 3840w`; img.sizes = "(max-width: 760px) 100vw, 720px"; img.src = `img/${d.img}-h.webp`;
+    dlg.style.setProperty("--c", d.color);
+    $("dlgName").textContent = d.name[I.lang] || d.name.en;
+    $("dlgIt").textContent = d.italian;
+    $("dlgIng").textContent = d.ingredients[I.lang] || d.ingredients.en;
+    const al = d.allergens || [];
+    $("dlgAlg").innerHTML = al.length ? al.map((k) => `<li>${esc(I.t("al_" + k))}</li>`).join("") : `<li>${esc(I.t("al_none"))}</li>`;
+    $("dlgPrice").textContent = I.price(d.price);
+    $("dlgVeg").textContent = d.vegetarian ? I.t("veg") : "";
+    $("dlgVeg").hidden = !d.vegetarian;
+    html.classList.add("dlg-open");
+    dlg.showModal();
+    $("dlgClose").focus();
+  }
+  dlg.addEventListener("close", () => { html.classList.remove("dlg-open"); if (opener && opener.focus) opener.focus(); });
+  $("dlgClose").onclick = () => dlg.close();
+  dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });   // backdrop
+  dlg.addEventListener("keydown", (e) => {                                          // focus trap
+    if (e.key !== "Tab") return;
+    const f = [...dlg.querySelectorAll('button, a[href], [tabindex]:not([tabindex="-1"])')].filter((x) => !x.hidden && x.offsetParent !== null);
+    if (!f.length) return;
+    const first = f[0], last = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  });
+  document.addEventListener("click", (e) => { const b = e.target.closest(".ing-btn"); if (b) openDish(b.dataset.slug, b); });
 
   // menu section rises in carbonara, then turns cream
   const menuHead = $("menuHead");
@@ -267,7 +332,7 @@
         <div class="hold-text">
           <h2>${esc(d.name[I.lang] || d.name.en)}</h2>
           <p>${esc(d.line[I.lang] || d.line.en)}</p>
-          <p class="p-meta"><bdi class="p-price">${esc(I.price(d.price))}</bdi><a class="p-link" href="#book">${esc(I.t("book"))}</a></p>
+          <p class="p-meta"><bdi class="p-price">${esc(I.price(d.price))}</bdi><a class="p-link" href="#book">${esc(I.t("book"))}</a><button type="button" class="ing-btn" data-slug="${esc(d.slug)}">${esc(I.t("allergensBtn"))}</button></p>
         </div></li>`;
     }).join("");
   }
@@ -284,6 +349,7 @@
           <p class="it"><span lang="it" dir="ltr">${esc(d.italian)}</span></p>
           <p class="ing">${esc(d.ingredients[I.lang] || d.ingredients.en)}</p>
           <p class="meta"><bdi class="price">${esc(I.price(d.price))}</bdi>${d.vegetarian ? `<span class="veg">${esc(I.t("veg"))}</span>` : ""}</p>
+          <p class="more"><button type="button" class="ing-btn" data-slug="${esc(d.slug)}">${esc(I.t("allergensBtn"))}</button></p>
         </div></li>`;
     }).join("");
   }
@@ -300,7 +366,7 @@
         if (!x) return d;
         return { ...d, name: { ...d.name, ...(x.name || {}) }, line: { ...d.line, ...(x.line || {}) }, ingredients: { ...d.ingredients, ...(x.ingredients || {}) },
           italian: x.italian || d.italian, price: x.price ?? d.price, color: /^#[0-9a-f]{6}$/i.test(x.color || "") ? x.color : d.color,
-          vegetarian: x.vegetarian ?? d.vegetarian, available: x.available ?? d.available, sort: x.sort ?? d.sort };
+          vegetarian: x.vegetarian ?? d.vegetarian, allergens: Array.isArray(x.allergens) ? x.allergens : d.allergens, available: x.available ?? d.available, sort: x.sort ?? d.sort };
       });
       renderMenu(); renderHolds(); fitWords(); panelFor(curIdx, true); dirty = true;
     } catch (e) {}
@@ -358,7 +424,7 @@
   I.apply();
   layout();
   applyLang();
-  addEventListener("resize", () => { layout(); layoutPanelPhone(); });
+  addEventListener("resize", () => { layout(); });
   if (document.fonts) document.fonts.ready.then(() => { fitWords(); layout(); });
   requestAnimationFrame(frame);
   loadBoard();
