@@ -1,0 +1,13 @@
+.legal .hdr { position: sticky; }
+.legal-tools { margin-inline-start: auto; display: flex; align-items: center; gap: 16px; }
+.doc { max-width: 760px; margin: 0 auto; padding: 72px var(--pad) 120px; }
+.doc h1 { font: 700 clamp(30px, 5vw, 64px)/1.05 var(--f-head); overflow-wrap: anywhere; hyphens: auto; }
+html[lang="he"] .doc h1, html[lang="he"] .doc h2 { font-weight: 400; }
+.doc .upd { margin-top: 12px; font-size: 13px; color: #5A4636; }
+.doc h2 { font: 700 26px/1.2 var(--f-head); margin-top: 40px; }
+.doc p, .doc li { margin-top: 12px; }
+.doc ul { padding-inline-start: 22px; }
+.legal .foot { padding-top: 0; }
+.legal .foot-base { margin-top: 0; }
+.legal .foot a { color: var(--ivory); }
+@media (max-width: 760px) { .legal-tools .btn-line { padding: 0 14px; font-size: 14px; } }

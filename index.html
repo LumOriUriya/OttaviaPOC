@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Ottavia, fresh pasta trattoria in Tel Aviv</title>
+  <meta name="description" content="Six fresh pastas, rolled by hand every morning. A small trattoria in Tel Aviv." />
+  <meta name="theme-color" content="#F1E9DC" />
+  <meta property="og:title" content="Ottavia" />
+  <meta property="og:image" content="https://lumoriuriya.github.io/OttaviaPOC/img/og.jpg" />
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml" />
+  <script>
+    // before paint: language, direction, motion
+    (function () {
+      var h = document.documentElement, m = null;
+      try { m = localStorage.getItem("ottaviaMotion"); } catch (e) {}
+      if (!m) m = matchMedia("(prefers-reduced-motion: reduce)").matches ? "off" : "on";
+      h.dataset.motion = m;
+      h.className = "js";
+    })();
+  </script>
+  <script src="i18n.js?v=20261218a"></script>
+  <link rel="preload" as="image" href="img/r1.webp" imagesrcset="img/r1-1600.webp 1600w, img/r1.webp 2880w" imagesizes="(max-width: 760px) 240vw, 100vw" fetchpriority="high" />
+  <link rel="preload" as="font" type="font/woff2" href="fonts/Fraunces-900-latin.woff2" crossorigin />
+  <link rel="stylesheet" href="fonts/fonts.css?v=20261218a" />
+  <link rel="stylesheet" href="styles.css?v=20261218a" />
+</head>
+<body>
+  <a class="skip" href="#main" data-t="skip">Skip to content</a>
+
+  <header class="hdr" id="hdr">
+    <a class="wm" href="#top" data-ta="aria-label:home"><span lang="it" dir="ltr">Ottavia</span></a>
+    <div class="menuwrap" id="menuwrap">
+      <nav class="nav" data-ta="aria-label:navLabel">
+        <a href="#menu" data-t="menu">Menu</a>
+        <a href="#kitchen" data-t="kitchen">Kitchen</a>
+        <a href="#room" data-t="room">Room</a>
+        <a href="admin.html" class="signin" data-t="signin">Sign in</a>
+      </nav>
+      <div class="tools">
+        <button class="icon-btn" id="motionBtn" type="button" aria-pressed="false" data-ta="aria-label:motionOff;title:motionOff">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path class="i-pause" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/><path class="i-play" d="M8 5l11 7-11 7z"/></svg>
+        </button>
+        <label class="lang"><span class="sr" data-t="lang">Language</span>
+          <select id="langSel">
+            <option value="he" lang="he">עברית</option>
+            <option value="en" lang="en">English</option>
+            <option value="ru" lang="ru">Русский</option>
+            <option value="ar" lang="ar">العربية</option>
+          </select>
+        </label>
+      </div>
+    </div>
+    <a class="btn-line hdr-book" href="#book"><span class="long" data-t="book">Book a table</span><span class="short" data-t="bookShort">Book</span></a>
+    <button class="icon-btn burger" id="burger" type="button" aria-expanded="false" aria-controls="menuwrap" data-ta="aria-label:openMenu">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M3 7h18M3 12h18M3 17h18" stroke="currentColor" stroke-width="1.6" fill="none"/></svg>
+    </button>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="film" id="top" aria-labelledby="h1">
+      <div class="stage" id="stage">
+        <div class="giant" aria-hidden="true"><div class="giant-mask" id="giant"></div></div>
+        <div class="shadow" id="shadow"></div>
+        <div class="board" id="board">
+          <img id="boardImg" src="img/r1.webp" srcset="img/r1-1600.webp 1600w, img/r1.webp 2880w" sizes="(max-width: 760px) 240vw, 100vw" width="2880" height="2880" data-ta="alt:boardAlt" alt="" decoding="async" fetchpriority="high" />
+        </div>
+        <div class="intro" id="intro">
+          <h1 id="h1"><span lang="it" dir="ltr">Ottavia</span></h1>
+          <p class="intro-line" data-t="heroLine">Six pastas. Made every morning.</p>
+        </div>
+        <p class="hint" id="hint" aria-hidden="true"><span data-t="hint">Scroll to turn the board</span><span class="hint-line"></span></p>
+        <div class="panel" id="panel">
+          <h2 class="p-name" id="pName"></h2>
+          <p class="p-line" id="pLine"></p>
+          <p class="p-meta"><bdi class="p-price" id="pPrice"></bdi><a class="p-link" href="#book" data-t="book">Book a table</a></p>
+        </div>
+        <p class="counter" id="counter"><span class="sr" id="counterSr"></span><span aria-hidden="true" dir="ltr" id="counterTxt">1/6</span></p>
+        <div class="loader" id="loader" aria-hidden="true"><span class="ld-num" id="ldNum">0</span><span class="ld-bar"><span id="ldBar"></span></span></div>
+      </div>
+      <!-- motion off / reduced motion: the six holds as a still sequence -->
+      <ol class="holds" id="holds"></ol>
+    </section>
+
+    <section class="menu" id="menu" aria-labelledby="menuTitle">
+      <div class="menu-head" id="menuHead">
+        <h2 id="menuTitle" data-t="menuTitle">The menu</h2>
+        <p data-t="menuIntro"></p>
+      </div>
+      <ul class="rows" id="rows"></ul>
+      <p class="vat" data-t="vat">Prices include VAT.</p>
+    </section>
+
+    <section class="photo kitchen" id="kitchen" aria-labelledby="kitchenTitle">
+      <img src="img/a1-h.webp" srcset="img/a1-h.webp 1920w, img/a1.webp 3840w" sizes="100vw" width="3840" height="2160" loading="lazy" decoding="async" data-ta="alt:kitchenAlt" alt="" />
+      <div class="photo-text">
+        <h2 id="kitchenTitle" data-t="kitchenTitle">The kitchen</h2>
+        <p data-t="kitchenText"></p>
+      </div>
+    </section>
+
+    <section class="photo room" id="room" aria-labelledby="roomTitle">
+      <img src="img/a2-h.webp" srcset="img/a2-h.webp 1920w, img/a2.webp 3840w" sizes="100vw" width="3840" height="2160" loading="lazy" decoding="async" data-ta="alt:roomAlt" alt="" />
+      <div class="photo-text">
+        <h2 id="roomTitle" data-t="roomTitle">The room</h2>
+        <p data-t="roomText"></p>
+        <table class="hours">
+          <caption data-t="hoursTitle">Opening hours</caption>
+          <tbody>
+            <tr><th scope="row" data-t="d1"></th><td><bdi dir="ltr">12:00–23:00</bdi></td></tr>
+            <tr><th scope="row" data-t="d2"></th><td><bdi dir="ltr">12:00–16:00</bdi></td></tr>
+            <tr><th scope="row" data-t="d3"></th><td><bdi dir="ltr">19:00–23:30</bdi></td></tr>
+          </tbody>
+        </table>
+        <p class="city" data-t="city">Tel Aviv</p>
+      </div>
+    </section>
+
+    <section class="book" id="book" aria-labelledby="bookTitle">
+      <div class="book-in">
+        <div class="book-head">
+          <h2 id="bookTitle" data-t="formTitle">Book a table</h2>
+          <p data-t="formIntro"></p>
+        </div>
+        <form class="form" id="form" novalidate>
+          <div class="f-row">
+            <label class="fld"><span data-t="fName">Name</span><input id="fName" name="name" autocomplete="name" required maxlength="80" /></label>
+            <label class="fld"><span data-t="fEmail">Email</span><input id="fEmail" name="email" type="email" autocomplete="email" required maxlength="120" dir="ltr" /></label>
+          </div>
+          <div class="f-row three">
+            <label class="fld"><span data-t="fDate">Date</span><input id="fDate" name="date" type="date" required /></label>
+            <label class="fld"><span data-t="fTime">Time</span><select id="fTime" name="time" required></select></label>
+            <label class="fld"><span data-t="fParty">Guests</span><select id="fParty" name="party" required></select></label>
+          </div>
+          <label class="fld"><span data-t="fNote">Note</span><textarea id="fNote" name="note" rows="3" maxlength="500" aria-describedby="noteHint"></textarea><small id="noteHint" data-t="fNoteHint"></small></label>
+          <label class="consent"><input id="fConsent" name="consent" type="checkbox" required /><span id="consentTxt"></span></label>
+          <p class="f-err" id="fErr" role="alert"></p>
+          <button class="btn-solid" id="fSend" type="submit" data-t="fSend">Request a table</button>
+        </form>
+        <div class="ok" id="ok" hidden tabindex="-1">
+          <p class="ok-title" id="okTitle"></p>
+          <p id="okText"></p>
+          <button class="btn-line" id="okAgain" type="button" data-t="okAgain">Book another table</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="foot-in">
+      <p class="wm foot-wm"><span lang="it" dir="ltr">Ottavia</span></p>
+      <div class="foot-col">
+        <p class="foot-h" data-t="footHours">Hours</p>
+        <p><span data-t="d1"></span> <bdi dir="ltr">12:00–23:00</bdi><br /><span data-t="d2"></span> <bdi dir="ltr">12:00–16:00</bdi><br /><span data-t="d3"></span> <bdi dir="ltr">19:00–23:30</bdi></p>
+        <p data-t="city">Tel Aviv</p>
+      </div>
+      <div class="foot-col">
+        <label class="lang foot-lang"><span data-t="lang">Language</span>
+          <select id="langSel2">
+            <option value="he" lang="he">עברית</option>
+            <option value="en" lang="en">English</option>
+            <option value="ru" lang="ru">Русский</option>
+            <option value="ar" lang="ar">العربية</option>
+          </select>
+        </label>
+        <p><a href="accessibility.html" data-t="a11y">Accessibility statement</a></p>
+        <p><a href="privacy.html" data-t="privacy">Privacy</a></p>
+      </div>
+    </div>
+    <div class="foot-base">
+      <p data-t="footLegal"></p>
+      <p data-t="demo">Demo site by Lumou</p>
+    </div>
+  </footer>
+
+  <script src="data.js?v=20261218a"></script>
+  <script src="app.js?v=20261218a"></script>
+</body>
+</html>

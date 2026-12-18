@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <style id="antiClickjack">html{display:none !important}</style>
+  <script>if (self === top) { document.getElementById("antiClickjack").remove(); } else { top.location = self.location; }</script>
+  <title>ניהול אוטביה · Lumou</title>
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="fonts/fonts.css?v=20261218a" />
+  <link rel="stylesheet" href="admin.css?v=20261218a" />
+</head>
+<body>
+  <section class="login" id="loginView" hidden>
+    <div class="card">
+      <p class="brand" lang="it" dir="ltr">Ottavia</p>
+      <h1>ניהול המסעדה</h1>
+      <p class="muted">הכניסה מותרת רק לחשבון הניהול המורשה.</p>
+      <button class="btn" id="googleBtn" type="button">התחברות עם Google</button>
+      <p class="msg" id="loginMsg" role="status"></p>
+      <p><a href="./">חזרה לאתר</a></p>
+    </div>
+  </section>
+
+  <section id="appView" hidden>
+    <header class="top">
+      <p class="brand" lang="it" dir="ltr">Ottavia</p>
+      <nav class="tabs" aria-label="אזורי ניהול">
+        <button type="button" class="tab on" data-tab="dishes" aria-pressed="true">מנות</button>
+        <button type="button" class="tab" data-tab="res" aria-pressed="false">הזמנות שולחן</button>
+      </nav>
+      <div class="top-end"><a href="./" target="_blank" rel="noopener">לצפייה באתר</a><button type="button" class="link" id="logoutBtn">יציאה</button></div>
+    </header>
+    <main class="wrap">
+      <div id="dishesView">
+        <h2>מנות</h2>
+        <p class="muted" id="dishMsg">טוען…</p>
+        <div class="list" id="dishList"></div>
+      </div>
+      <div id="resView" hidden>
+        <h2>הזמנות שולחן</h2>
+        <p class="muted" id="resMsg">טוען…</p>
+        <div class="table-wrap"><table class="res"><thead><tr><th>נשלח</th><th>שם</th><th>אימייל</th><th>תאריך</th><th>שעה</th><th>סועדים</th><th>הערה</th><th>מצב</th></tr></thead><tbody id="resBody"></tbody></table></div>
+      </div>
+    </main>
+  </section>
+
+  <dialog id="dlg" aria-labelledby="dlgTitle">
+    <form id="dishForm" method="dialog">
+      <h3 id="dlgTitle">עריכת מנה</h3>
+      <div class="grid2">
+        <label>שם איטלקי<input id="f_italian" dir="ltr" required /></label>
+        <label>מחיר (₪)<input id="f_price" type="number" min="0" step="1" required /></label>
+        <label>צבע רקע<input id="f_color" dir="ltr" pattern="#[0-9A-Fa-f]{6}" required /></label>
+        <label>סדר<input id="f_sort" type="number" step="1" /></label>
+      </div>
+      <fieldset><legend>שם המנה</legend><div class="grid4" id="g_name"></div></fieldset>
+      <fieldset><legend>שורה קצרה</legend><div class="grid4" id="g_line"></div></fieldset>
+      <fieldset><legend>מרכיבים</legend><div class="grid4" id="g_ingredients"></div></fieldset>
+      <label class="check"><input id="f_vegetarian" type="checkbox" /> צמחוני</label>
+      <label class="check"><input id="f_available" type="checkbox" /> מוצג באתר</label>
+      <p class="msg" id="dlgMsg" role="status"></p>
+      <div class="actions"><button type="button" class="btn line" id="cancelBtn">ביטול</button><button type="submit" class="btn" id="saveBtn">שמירה</button></div>
+    </form>
+  </dialog>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js" integrity="sha384-52qrr4g2otI6DO3GY9aVkrMvpcIQmZsUFXzMF3SqV/x7cWDxfdXmNBaNj1lio1MV" crossorigin="anonymous"></script>
+  <script src="data.js?v=20261218a"></script>
+  <script src="admin.js?v=20261218a"></script>
+</body>
+</html>
