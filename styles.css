@@ -58,9 +58,9 @@ html[data-motion="off"] .icon-btn .i-pause { display: none; }
 .shadow { border-radius: 50%; box-shadow: 0 30px 60px rgba(0, 0, 0, .25); }
 html[dir="rtl"] .board, html[dir="rtl"] .shadow { left: 0; right: auto; }
 
-.giant { position: absolute; inset-inline: 0; top: 0; height: var(--gb, 38vh); pointer-events: none; }
-.giant-mask { position: absolute; left: 4vw; width: 92vw; bottom: 0; height: var(--gm, 30vh); overflow: hidden; direction: ltr; }
-.gw { position: absolute; left: 0; bottom: 0; width: 100%; text-align: center; white-space: nowrap; font: 900 100px/0.8 var(--f-word); font-variation-settings: "SOFT" 100, "opsz" 144; color: var(--gc); transform: translate3d(0, 110%, 0); will-change: transform; letter-spacing: -0.02em; }
+.giant { position: absolute; left: 4vw; width: 92vw; top: 40vh; height: 30vh; overflow: hidden; direction: ltr; pointer-events: none; }
+.giant-mask { position: absolute; inset: 0; }
+.gw { position: absolute; left: 0; top: 0; width: 100%; text-align: center; white-space: nowrap; font: 900 100px/0.8 var(--f-word); font-variation-settings: "SOFT" 100, "opsz" 144; color: var(--gc); transform: translate3d(0, 110%, 0); will-change: transform; letter-spacing: -0.02em; }
 
 .intro { position: absolute; inset-inline-start: var(--pad); top: 50%; transform: translateY(-50%); width: min(25vw, 360px); will-change: opacity, transform; }
 .intro h1 { font: 900 clamp(56px, min(6vw, 10vh), 104px)/0.9 var(--f-word); font-variation-settings: "SOFT" 100, "opsz" 144; letter-spacing: -0.02em; }
@@ -71,8 +71,7 @@ html[dir="rtl"] .board, html[dir="rtl"] .shadow { left: 0; right: auto; }
 html[data-motion="off"] .hint-line { animation: none; }
 
 .panel { position: absolute; inset-inline-start: var(--pad); top: var(--pt, 20vh); opacity: 0; will-change: opacity, transform; z-index: 3;
-  /* solid dish colour only (it hides the giant word behind the text); no gradient, nothing over the food */
-  background: var(--bg); padding-block: 12px 14px; padding-inline: 0 20px; }
+  /* sits directly on the solid dish colour: no box, no gradient, nothing over the food */ }
 .p-name { font: 700 clamp(36px, 5vw, 72px)/1.02 var(--f-head); letter-spacing: -0.01em; text-wrap: balance; }
 html[lang="he"] .p-name { font-weight: 400; }
 .p-line { margin-top: 14px; font-size: 19px; line-height: 1.5; max-width: 30ch; }

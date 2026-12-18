@@ -62,7 +62,7 @@
   const intro = $("intro"), hint = $("hint"), panel = $("panel"), counter = $("counter");
   const giant = $("giant");
   const U = 7.6;                        // scroll units: holds 0..6 at rest, then the exit
-  let vw = 0, vh = 0, phone = false, D1 = 0, S1 = 0, gm = 0, gBase = 0, Ds = 0, yShift = 0;
+  let vw = 0, vh = 0, phone = false, D1 = 0, S1 = 0, gm = 0, gBase = 0, Ds = 0, yHold = 0;
   let pTarget = 0, p = 0, dirty = true, idle = 0, lastT = 0, curIdx = -1;
   const ANG = ["pomodoro", "pesto", "cacio", "beet", "pumpkin", "carbonara"].map((k) => B.angle[k]);
   // unwrapped rotation per hold: hold 1 = -332.3 (+360) = 27.7, then always counter-clockwise
@@ -76,18 +76,15 @@
   function buildWords() {
     giant.innerHTML = dishes.map((d, i) => `<span class="gw" data-i="${i + 1}" lang="it">${esc(d.word)}</span>`).join("");
   }
-  function fitWords() {
+  // cap = max word height in px (the line box is 0.8 em)
+  function fitWords(cap) {
     const target = vw * 0.92;
     let maxH = 0;
     giant.querySelectorAll(".gw").forEach((el) => {
       el.style.fontSize = "100px"; el.style.width = "auto";
       const w = el.scrollWidth || 1;
-      let fs = 100 * target / w;
-      fs = Math.min(fs, vh * (phone ? 0.16 : 0.42));
-      const hdrH = document.getElementById("hdr").offsetHeight;
-      if (gBase) fs = Math.min(fs, (gBase - hdrH - 8) / 0.8);
+      let fs = Math.min(100 * target / w, cap / 0.8);
       el.style.fontSize = fs.toFixed(2) + "px"; el.style.width = "100%";
-      el.dataset.h = fs * 0.8;
       el.style.setProperty("--gc", darker(dishes[+el.dataset.i - 1].color, 0.12));
       maxH = Math.max(maxH, fs * 0.8);
     });
@@ -96,27 +93,34 @@
     dirty = true;
   }
 
+  // Holds, top to bottom: header, dish panel, giant word (starts 24px+ under the panel),
+  // board (its arc covers the lower half of the word), top bowl fully in view.
   function layout() {
     vw = document.documentElement.clientWidth; vh = window.innerHeight;
     phone = vw <= 760;
-    D1 = phone ? 2.30 * vw : Math.max(1.75 * vh, 1.05 * vw);
+    let gTop;
+    if (phone) {
+      D1 = 2.30 * vw; yHold = 1.12 * vh;
+      fitWords(vh * 0.16);
+      gBase = yHold - B.clip * D1 / (2 * B.r) + 0.035 * vh;   // word bottom just under the wood edge
+      gTop = gBase - gm;
+    } else {
+      const top0 = hdr.offsetHeight + 16;
+      const ph = layoutPanelDesktop(top0);
+      gTop = top0 + ph + 24;
+      fitWords(Math.min(0.22 * vh, 0.17 * vw));
+      const woodTop = gTop + 0.5 * gm;                          // arc covers the lower half of the tallest word
+      const rimMax = (vh - 16 - woodTop) / 0.61;                 // top bowl ends 0.61 R below the wood edge
+      const rimg = Math.min(Math.max(1.75 * vh, 1.05 * vw) / 2, rimMax);
+      D1 = 2 * rimg; yHold = woodTop + rimg * (B.clip / B.r);
+    }
     S1 = D1 / (2 * B.r);
     board.style.width = board.style.height = S1 + "px";
     board.style.transformOrigin = `${B.cx * S1}px ${B.cy * S1}px`;
     Ds = 2 * B.clip * S1;
     shadow.style.width = shadow.style.height = Ds + "px";
-    // desktop: the dish panel sits on solid colour beside the board's arc, never over a bowl.
-    // If the arc leaves too little room (short screens), the board moves down a little.
-    yShift = 0;
-    if (!phone) layoutPanelDesktop();
-    // giant word baseline: just under the board's top edge at the holds
-    const yC = (phone ? 1.12 * vh : 1.21 * vh) + yShift;
-    const boardTop = yC - D1 / 2;
-    const base = boardTop + (phone ? 0.012 : 0.08) * vh;
-    gBase = base;
-    document.querySelector(".giant").style.height = base + "px";
-    fitWords();
-    if (phone) layoutPanelPhone();
+    if (phone) gTop = layoutPanelPhone(gTop);
+    giant.style.top = gTop + "px";
     dirty = true;
   }
 
@@ -157,7 +161,7 @@
     // scale and centre
     const D0 = phone ? 0.82 * vw : Math.min(0.78 * vh, 0.62 * vw);
     const y0 = phone ? 0.56 * vh : 0.52 * vh;
-    const y1 = (phone ? 1.12 * vh : 1.21 * vh) + yShift;
+    const y1 = yHold;
     const ex = ss((u - 6.9) / 0.7);                  // exit
     const s = (D0 + (D1 - D0) * e01) / D1;
     const X = vw / 2;
@@ -223,7 +227,6 @@
     fillPanel(dishes[idx - 1]);
     $("counterTxt").textContent = `${idx}/6`;
     $("counterSr").textContent = I.t("counter", { i: idx });
-    if (phone) layoutPanelPhone();
   }
   // tallest panel over all six dishes, so the layout never jumps between holds
   function maxPanelH() {
@@ -232,26 +235,20 @@
     if (curIdx >= 1) fillPanel(dishes[curIdx - 1]);
     return h;
   }
-  function layoutPanelDesktop() {
-    const pad = Math.min(56, Math.max(20, 0.04 * vw));
+  function layoutPanelDesktop(top0) {
     const w = Math.round(Math.min(400, Math.max(300, 0.29 * vw)));
     panel.style.width = w + "px";
     const h = maxPanelH();
-    const Rv = B.clip * S1, m = 32, top0 = hdr.offsetHeight + 16;
-    const dx = vw / 2 - (pad + w);          // the board is centred, so this holds in RTL too
-    const lim = (yc) => (dx >= Rv + m ? vh - 24 : yc - Math.sqrt((Rv + m) ** 2 - dx * dx));
-    let yC = 1.21 * vh, y2 = lim(yC);
-    if (y2 - h < top0) { yShift = Math.min(0.14 * vh, top0 - (y2 - h)); yC += yShift; y2 = lim(yC); }
-    const top = Math.max(top0, Math.min(y2 - h, 0.30 * vh));
-    panel.style.setProperty("--pt", top + "px");
-    counter.style.setProperty("--pt", top + "px");
+    panel.style.setProperty("--pt", top0 + "px");
+    counter.style.setProperty("--pt", top0 + "px");
+    return h;
   }
-  function layoutPanelPhone() {
-    const h = panel.offsetHeight;
-    const boardTop = 1.12 * vh - B.clip * S1;   // visible wood edge at the holds
-    let pt = Math.max(vh * 0.14 + 30, gBase - gm - h - 18);
-    pt = Math.min(pt, boardTop - h - 12);       // never over the board, only on solid colour
+  // phone: the panel ends 26px above the giant word; if it cannot, the word moves down instead
+  function layoutPanelPhone(gTop) {
+    const h = maxPanelH();
+    const pt = Math.max(vh * 0.11 + 30, gTop - 26 - h);
     panel.style.setProperty("--pt", pt + "px");
+    return Math.max(gTop, pt + h + 26);
   }
 
   // ---------- dish dialog: ingredients and allergens ----------
