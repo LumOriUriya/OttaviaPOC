@@ -110,15 +110,19 @@ html[lang="he"] .hold h2 { font-weight: 400; }
 html[lang="he"] .menu-head h2, html[lang="he"] .photo h2, html[lang="he"] .book h2, html[lang="he"] .row h3 { font-weight: 400; }
 .menu-head p { margin-top: 18px; max-width: 46ch; font-size: 19px; }
 .rows { list-style: none; margin: 0; padding: 0; }
-.row { position: relative; background: var(--c); color: var(--t); }
+.row { position: relative; background: var(--c); color: var(--t); display: grid; grid-template-columns: 62% 38%; align-items: center; }
+.row .img-wrap { position: relative; }
 .row img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
-.row-text { position: absolute; top: 0; bottom: 0; inset-inline-start: 0; width: 34%; display: flex; flex-direction: column; justify-content: center; padding: 0 var(--pad); }
-.row-text::before { content: ""; position: absolute; inset: 0; z-index: 0; width: 135%; background: linear-gradient(to right, var(--c) 0, var(--c) 62%, transparent 100%); pointer-events: none; }
-.row-text > * { position: relative; }
-.row.alt .row-text { inset-inline-start: auto; inset-inline-end: 0; }
-.row.alt .row-text::before { left: auto; right: 0; background: linear-gradient(to left, var(--c) 0, var(--c) 62%, transparent 100%); }
-html[dir="rtl"] .row .row-text::before { left: auto; right: 0; background: linear-gradient(to left, var(--c) 0, var(--c) 62%, transparent 100%); }
-html[dir="rtl"] .row.alt .row-text::before { right: auto; left: 0; background: linear-gradient(to right, var(--c) 0, var(--c) 62%, transparent 100%); }
+/* a local gradient only on the image's inner edge (plain backdrop, never over the bowl) blends it into the row colour */
+.row .img-wrap::after { content: ""; position: absolute; top: 0; bottom: 0; right: 0; width: 18%; background: linear-gradient(to left, var(--c), transparent); pointer-events: none; }
+.row-text { padding: 48px var(--pad) 48px 24px; }
+.row.alt .img-wrap { order: 2; }
+.row.alt .img-wrap::after { right: auto; left: 0; background: linear-gradient(to right, var(--c), transparent); }
+.row.alt .row-text { padding: 48px 24px 48px var(--pad); }
+html[dir="rtl"] .row .img-wrap::after { right: auto; left: 0; background: linear-gradient(to right, var(--c), transparent); }
+html[dir="rtl"] .row.alt .img-wrap::after { left: auto; right: 0; background: linear-gradient(to left, var(--c), transparent); }
+html[dir="rtl"] .row-text { padding: 48px 24px 48px var(--pad); }
+html[dir="rtl"] .row.alt .row-text { padding: 48px var(--pad) 48px 24px; }
 .row h3 { font: 700 clamp(32px, 3.6vw, 56px)/1.02 var(--f-head); text-wrap: balance; }
 .row .it { margin-top: 8px; font-style: italic; font-size: 15px; }
 .row .ing { margin-top: 16px; }
@@ -220,10 +224,10 @@ html[lang="he"] .ok-title { font-weight: 400; }
   .hold { grid-template-columns: 1fr; }
   .hold-text { padding: 28px var(--pad) 40px; }
   .menu-head { padding: 96px var(--pad) 48px; }
-  .row-text { position: relative; width: auto; padding: 8px var(--pad) 48px; }
-  .row-text::before, .row.alt .row-text::before, html[dir="rtl"] .row .row-text::before, html[dir="rtl"] .row.alt .row-text::before { display: none; }
-  .row .img-wrap { position: relative; }
-  .row .img-wrap::after { content: ""; position: absolute; inset: auto 0 0 0; height: 30%; background: linear-gradient(to top, var(--c), transparent); }
+  .row { grid-template-columns: 1fr; }
+  .row.alt .img-wrap { order: 0; }
+  .row-text, .row.alt .row-text, html[dir="rtl"] .row-text, html[dir="rtl"] .row.alt .row-text { padding: 8px var(--pad) 48px; }
+  .row .img-wrap::after, .row.alt .img-wrap::after, html[dir="rtl"] .row .img-wrap::after, html[dir="rtl"] .row.alt .img-wrap::after { inset: auto 0 0 0; width: auto; height: 30%; background: linear-gradient(to top, var(--c), transparent); }
   .photo img { min-height: 0; aspect-ratio: 4 / 5; object-position: 30% 50%; }
   .room img { object-position: 60% 50%; }
   .photo-text, .kitchen .photo-text, .room .photo-text { position: relative; top: auto; right: auto; transform: none; padding: 40px var(--pad) 64px; max-width: none; }

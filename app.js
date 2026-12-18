@@ -281,7 +281,7 @@
         <div class="img-wrap"><img src="img/${d.img}-h.webp" srcset="img/${d.img}-h.webp 1920w, img/${d.img}.webp 3840w" sizes="100vw" width="3840" height="2160" alt="" loading="lazy" decoding="async" /></div>
         <div class="row-text">
           <h3>${esc(d.name[I.lang] || d.name.en)}</h3>
-          <p class="it" lang="it" dir="ltr">${esc(d.italian)}</p>
+          <p class="it"><span lang="it" dir="ltr">${esc(d.italian)}</span></p>
           <p class="ing">${esc(d.ingredients[I.lang] || d.ingredients.en)}</p>
           <p class="meta"><bdi class="price">${esc(I.price(d.price))}</bdi>${d.vegetarian ? `<span class="veg">${esc(I.t("veg"))}</span>` : ""}</p>
         </div></li>`;
