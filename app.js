@@ -146,7 +146,7 @@
   function render() {
     const u = p * U;
     // eased step progress: e01 for 0 -> 1, then 1..6
-    const step = (k) => ss((u - (k + 0.7)) / 0.6);   // step k -> k+1
+    const step = (k) => ss((u - (k + 0.6)) / 0.8);   // step k -> k+1 (short holds: most of the scroll is motion)
     const e01 = step(0);
     // rotation
     let rot;
@@ -318,7 +318,26 @@
     board.classList.add("ready");
     $("loader").classList.add("done");
     dirty = true;
+    vidSync();
   }
+
+  // ---------- the living loop: steam and light on the board at every hold, never a frozen still ----------
+  const vid = $("boardVid");
+  let filmSeen = true;
+  function vidSync() {
+    if (!board.classList.contains("ready")) return;
+    const on = motionOn() && filmSeen;
+    if (on) {
+      const u = `img/r1-loop-${phone ? "m" : "d"}.mp4`;
+      if (vid.dataset.src !== u) { vid.dataset.src = u; vid.src = u; vid.load(); }
+      if (vid.paused) { const pr = vid.play(); pr && pr.catch(() => {}); }
+    } else if (!vid.paused) vid.pause();
+    if (!motionOn()) vid.classList.remove("on");
+  }
+  vid.addEventListener("playing", () => { if (motionOn()) vid.classList.add("on"); });
+  new IntersectionObserver((es) => { filmSeen = es[0].isIntersecting; vidSync(); }).observe(film);
+  mbtn.addEventListener("click", vidSync);
+  window.addEventListener("resize", () => setTimeout(vidSync, 50));
 
   // ---------- still sequence (motion off) ----------
   function renderHolds() {
