@@ -325,11 +325,12 @@
   const vid = $("boardVid");
   let filmSeen = true;
   function vidSync() {
-    if (!board.classList.contains("ready")) return;
     const on = motionOn() && filmSeen;
     if (on) {
-      const u = `img/r1-loop-${phone ? "m" : "d"}.mp4`;
-      if (vid.dataset.src !== u) { vid.dataset.src = u; vid.src = u; vid.load(); }
+      const u = `img/r1-loop-${phone ? "m" : "d"}.mp4?v=2`;
+      if (vid.dataset.src !== u) { vid.dataset.src = u; vid.preload = "auto"; vid.src = u; vid.load(); }   // fetched alongside the board photo
+      if (!board.classList.contains("ready")) return;
+      if (vid.readyState < 3) { if (!vid.dataset.wait) { vid.dataset.wait = 1; vid.addEventListener("canplay", () => { delete vid.dataset.wait; vidSync(); }, { once: true }); } return; } // play once it can run: no stall
       if (vid.paused) { const pr = vid.play(); pr && pr.catch(() => {}); }
     } else if (!vid.paused) vid.pause();
     if (!motionOn()) vid.classList.remove("on");
