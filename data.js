@@ -6,7 +6,7 @@ window.DB = {
   schema: "ottavia",
 };
 
-// The board: r1 measured with tools/measure.py. The wooden disc is not exactly at the
+// The board: r1 measured. The wooden disc is not exactly at the
 // image centre, so rotation and the clip use the measured centre.
 window.BOARD = {
   cx: 0.50019, cy: 0.49314, r: 0.4799, clip: 0.4755,
@@ -15,7 +15,7 @@ window.BOARD = {
 };
 
 // Fallback menu (same columns as ottavia.dishes). Colours are sampled from the top-left
-// 200x200 px of each d-image (tools/media.py), so the film and the menu rows match.
+// 200x200 px of each d-image, so the film and the menu rows match.
 window.DISHES = [
   { slug: "pomodoro", allergens: ["gluten", "egg"], sort: 1, img: "d1", italian: "Spaghetti al pomodoro", word: "POMODORO", price: 58, color: "#EC5230", ink: "dark", vegetarian: true, available: true,
     name: { en: "Spaghetti al pomodoro", he: "ספגטי פומודורו", ru: "Спагетти с томатами", ar: "سباغيتي بالطماطم" },
